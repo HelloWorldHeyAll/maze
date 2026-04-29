@@ -1,6 +1,7 @@
 import random as r
 sayi=r.randint(1,100)
-print('\n---SAYI TAHMİN OYUNU---\n')
+print('\n---SAYI TAHMİN OYUNU---\n1 ile 100 arasında, 6 tahmin hakkın var')
+hak=6
 while True:
     x=input('Tahminini yap!')
     if x == 'q':
@@ -10,12 +11,16 @@ while True:
     except ValueError:
         print('Geçerli bir sayı gir')
         continue
-    if tahmin<sayi:
-        print('\nDaha yüksek!')
-        continue
-    elif tahmin>sayi:
-        print('\nDaha düşük!')
-        continue
-    else:
+    if tahmin==sayi:
         print('\nTebrikler, bildin!')
         break
+    hak-=1
+    if hak == 0:
+        print(f'Hakların doldu, kaybettin! Doğru cevap {sayi} olmalıydı')
+        break
+    elif tahmin<sayi:
+        print(f'\nDaha yüksek! ({hak} tahmin hakkın kaldı)')
+        continue
+    elif tahmin>sayi:
+        print(f'\nDaha düşük! ({hak} tahmin hakkın kaldı)')
+        continue
